@@ -1,0 +1,5 @@
+model,actual_below_10,flagged_below_10,true_positive,false_positive,false_negative,precision,recall
+Mean baseline,26,0,0,0,26,,0.0000000000
+Early / no absences,26,19,12,7,14,0.6315789474,0.4615384615
+Early / original B,26,19,12,7,14,0.6315789474,0.4615384615
+Later / original A,26,36,25,11,1,0.6944444444,0.9615384615

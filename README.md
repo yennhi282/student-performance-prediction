@@ -65,6 +65,29 @@ The portable script exports a fresh workbook in `results/generated/`; the submit
 - Associations are not causal. Residual heteroscedasticity and multicollinearity require caution. Excluding zero grades may bias findings.
 - Absences must be measured within a genuinely early observation window to serve an early-warning system; the supplied dataset does not establish such timing.
 
+<!-- research-extension:start -->
+## Independent portfolio extension · Out-of-sample validation
+
+Yenii's original team contribution focused on **Task 3 — Inferential Statistics / OLS regression**. This independently documented follow-up, built with AI-assisted coding, preserves the collaborative submission while adding a reproducible predictive-evaluation layer.
+
+Four fixed models are evaluated with repeated 5-fold cross-validation on 316 training observations and a separate 79-observation held-out test set. All 395 records, including zero final grades, are retained.
+
+| Held-out test | RMSE ↓ | MAE ↓ | R² ↑ |
+| --- | ---: | ---: | ---: |
+| Mean baseline | 4.509 | 3.445 | -0.006 |
+| Early without absences | 4.232 | 3.254 | 0.114 |
+| Original early Model B | 4.239 | 3.287 | 0.111 |
+| Original later Model A | 1.914 | 1.257 | 0.819 |
+
+![Independent validation RMSE comparison](research-extension/figures/validation_rmse.png)
+
+Later Model A lowers test error substantially but depends on G1 and G2. Removing absences barely changes early-model error on this dataset; this helps distinguish genuinely early information from potentially retrospective records. Results do not establish causal effects or operational readiness.
+
+- [Read the extension methodology, findings, limitations and individual contribution](research-extension/README.md)
+- [Interactive dashboard HTML (download and open locally)](research-extension/dashboard.html)
+- [Reproducible validation code](research-extension/validate.py)
+<!-- research-extension:end -->
+
 ## Source and credit
 
 Data source: UCI Machine Learning Repository, Student Performance dataset (Mathematics subset, as identified in the course report). This repository archives a collaborative course project, not a sole-authored publication. Personal identifiers are omitted from the public report copy.

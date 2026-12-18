@@ -1,0 +1,40 @@
+{
+  "seed": 2026,
+  "dataset_sha256": "659f3984643c2def53ba5e49f551c6ce3657039f9c25306cacb8f43b818a5190",
+  "observations": 395,
+  "variables": 33,
+  "train_n": 316,
+  "test_n": 79,
+  "cv_splits": 5,
+  "cv_repeats": 3,
+  "y_lt_10": 130,
+  "g3_zero": 38,
+  "test_below_10": 26,
+  "models": {
+    "Mean baseline": [
+      "studytime"
+    ],
+    "Early / no absences": [
+      "studytime",
+      "failures"
+    ],
+    "Early / original B": [
+      "studytime",
+      "absences",
+      "failures"
+    ],
+    "Later / original A": [
+      "studytime",
+      "absences",
+      "G1",
+      "G2",
+      "failures"
+    ]
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  }
+}

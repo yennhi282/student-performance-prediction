@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Performance | Research Extension</title>
+<style>
+:root{--bg:#f7f5f2;--paper:#fffefc;--ink:#222d3a;--muted:#666d78;--line:#e3dcd5;--accent:#705493;--teal:#247c82;--rose:#bc846c;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:1180px;margin:auto;padding:44px 26px 60px}
+header{border-bottom:1px solid var(--line);padding:0 0 30px;margin-bottom:25px;display:grid;gap:4px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.35rem);line-height:1.07;letter-spacing:-.035em;margin:14px 0 8px;font-weight:normal}
+h2{font-size:1.2rem;margin:0;line-height:1.3}
+h3{font-size:.95rem;margin:14px 0 4px}
+p{margin:6px 0;color:var(--muted)}
+.subhead{max-width:860px;font-size:1rem}
+.meta{color:var(--muted);font-size:.86rem;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 19px}
+.kpi strong{font-size:1.95rem;line-height:1.2;display:block;letter-spacing:-.045em}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:stretch}
+.panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+label{font-size:.8rem;font-weight:600;color:var(--muted);display:block}
+select{margin-top:4px;border:1px solid #c9c3bd;border-radius:9px;background:white;color:var(--ink);padding:8px 9px;font:inherit;max-width:100%}
+canvas{width:100%;height:290px;display:block;margin-top:14px}
+.chart-note{font-size:.79rem;color:var(--muted)}
+.insight{border-left:3px solid var(--accent);padding:10px 14px;background:#f5f1f8;margin-top:12px;border-radius:0 8px 8px 0;font-size:.91rem}
+.data-table{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:565px;font-size:.89rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.78rem;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.84rem;color:var(--muted)}
+.step b{display:block;color:var(--ink);font-size:.93rem;margin-bottom:4px}
+.flag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.flag{background:#f4f6f5;border-radius:10px;padding:10px}
+.flag strong{font-size:1.33rem;display:block}
+.flag span{font-size:.78rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.82rem;padding:4px 2px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}.stats,.steps{grid-template-columns:repeat(2,1fr)}main{padding:26px 14px 38px}}
+@media(max-width:430px){.panel{padding:15px}.kpi{padding:13px}.kpi strong{font-size:1.55rem}.flag-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header>
+<div class="eyebrow">Independent research extension · Applied Statistics</div>
+<h1>Early prediction of academic performance</h1>
+<p class="subhead">An out-of-sample comparison of early and later grade models: assess predictive error, information timing and the limitations of historical student-performance data.</p>
+<div class="meta">Yenii · International University (VNU-HCM) · December 2026 · Follow-up to a collaborative course project</div>
+</header>
+<section class="stats" aria-label="Study summary">
+<div class="kpi"><strong id="n">395</strong><span>Student records, 33 variables</span></div>
+<div class="kpi"><strong id="train">316</strong><span>Training observations</span></div>
+<div class="kpi"><strong id="test">79</strong><span>Held-out observations</span></div>
+<div class="kpi"><strong>15</strong><span>Training CV folds per model</span></div>
+</section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><div><h2>Forecasting performance</h2><p>Held-out test vs. training cross-validation</p></div>
+<label>Metric<select id="metric"><option value="RMSE">RMSE · lower better</option><option value="MAE">MAE · lower better</option><option value="R2">R² · higher better</option></select></label></div>
+<canvas id="bar" aria-label="Bar chart comparing test and cross-validation metrics" role="img"></canvas>
+<div id="barlegend" class="chart-note">Solid = test; translucent = repeated CV mean. Whiskers indicate CV fold standard deviation.</div>
+<div class="insight" id="finding"></div>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Observed vs. predicted</h2><p>79 held-out students</p></div><label>Model<select id="model"></select></label></div>
+<canvas id="scatter" aria-label="Scatter plot of observed final grade and predicted grade" role="img"></canvas>
+<div class="chart-note" id="scatter-caption">Dashed diagonal represents perfect prediction.</div>
+<div class="flag-grid"><div class="flag"><strong id="flagged">—</strong><span>Predicted grade below 10</span></div><div class="flag"><strong id="recall">—</strong><span>Recall on historical test cases</span></div><div class="flag"><strong id="precision">—</strong><span>Precision on historical flags</span></div></div>
+<p class="chart-note">Illustration only; not an automated educational decision rule.</p>
+</section></div>
+<section class="panel">
+<h2>Validation metrics</h2><p>All specifications use the same split. The mean baseline is estimated only from training grades.</p>
+<div class="data-table"><table><thead><tr><th>Model</th><th>Test RMSE ↓</th><th>Test MAE ↓</th><th>Test R² ↑</th><th>CV RMSE mean</th><th>CV fold SD</th></tr></thead><tbody id="table"></tbody></table></div>
+</section>
+<section class="panel"><h2>Research design</h2>
+<div class="steps"><div class="step"><b>01 · Prepare</b>395 records; retain zero final grades.</div><div class="step"><b>02 · Partition</b>80/20 stratified split using seed 2026.</div><div class="step"><b>03 · Validate</b>5-fold CV × 3 within training only.</div><div class="step"><b>04 · Evaluate</b>Refit fixed models, then test on 79 held-out observations.</div></div>
+<h3>Practical implication</h3><p>Early regressions provide modest evidence for support review, not reliable individual forecasts. Later performance improves once G1/G2 are known, at the cost of a shorter intervention window.</p>
+<h3>Important limitations</h3><p>Absence and study-time measurement dates are not established; a single historical school dataset may not generalize. Repeated folds are correlated. The analysis is associational, not causal, and has not been evaluated for operational fairness or deployment.</p>
+</section>
+<footer>Source: UCI Student Performance Mathematics subset as supplied in the collaborative course project. All values derive from the saved validation outputs. No network requests are required.</footer>
+</main>
+<script>
+const D=__VALIDATION_DATA__;
+const palette=["#94a3b8","#bc846c","#705493","#247c82"];
+const labels=["Mean baseline","Early without absences","Early Model B","Later Model A"];
+const metric=document.getElementById("metric"), select=document.getElementById("model");
+const f=(v,d=3)=>v==null?"—":Number(v).toFixed(d);
+const percent=v=>v==null?"—":(v*100).toFixed(1)+"%";
+D.holdout.forEach((r,i)=>{const opt=document.createElement("option");opt.value=i;opt.textContent=labels[i];select.append(opt)});
+select.value="2";
+const tbody=document.getElementById("table");
+D.holdout.forEach((r,i)=>{let cv=D.cv[i];const tr=document.createElement("tr");tr.innerHTML='<td><span class="swatch" style="background:'+palette[i]+'"></span>'+labels[i]+'</td>'+[r.RMSE,r.MAE,r.R2,cv.RMSE_mean,cv.RMSE_sd].map(v=>'<td>'+f(v)+'</td>').join("");tbody.append(tr)});
+document.getElementById("finding").textContent="Later Model A reduces held-out RMSE by "+((1-D.holdout[3].RMSE/D.holdout[2].RMSE)*100).toFixed(0)+"% relative to early Model B, but requires G1 and G2. Removing absences barely changes the early model’s error.";
+function ctxFor(c){const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const g=c.getContext("2d");g.scale(dpr,dpr);return {g,w,h}}
+function bar(){let {g,w,h}=ctxFor(document.getElementById("bar"));let key=metric.value;
+const vals=D.holdout.map(x=>x[key]),means=D.cv.map(x=>x[key+"_mean"]),sd=D.cv.map(x=>x[key+"_sd"]);
+let min=Math.min(0,...vals,...means.map((x,i)=>x-sd[i]));let max=Math.max(0,...vals,...means.map((x,i)=>x+sd[i]));const pad=(max-min)*.13; if(min<0) min-=pad*.3;max+=pad;
+const left=w<410?116:150,right=w-38,top=13,bottom=h-29;const X=v=>left+(v-min)/(max-min)*(right-left);const zero=X(0);
+g.font="11px system-ui";g.textBaseline="middle";g.fillStyle="#666d78";g.strokeStyle="#e5ded8";
+for(let j=0;j<=4;j++){let v=min+(max-min)*j/4,x=X(v);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.textAlign="center";g.fillText(v.toFixed(key==="R2"?2:1),x,bottom+13)}
+g.strokeStyle="#a2a2a8";g.beginPath();g.moveTo(zero,top);g.lineTo(zero,bottom);g.stroke();
+let rh=(bottom-top)/4;
+vals.forEach((v,i)=>{let y=top+rh*(i+.5);g.fillStyle="#354252";g.textAlign="right";g.fillText((w<410?["Baseline","Early (no abs.)","Early B","Later A"]:labels)[i],left-7,y);g.fillStyle=palette[i];g.fillRect(Math.min(zero,X(v)),y-12,Math.max(1,Math.abs(X(v)-zero)),10);
+g.globalAlpha=.38;g.fillRect(Math.min(zero,X(means[i])),y+2,Math.max(1,Math.abs(X(means[i])-zero)),10);g.globalAlpha=1;
+g.strokeStyle="#49515b";let a=X(means[i]-sd[i]),b=X(means[i]+sd[i]);g.beginPath();g.moveTo(a,y+7);g.lineTo(b,y+7);g.moveTo(a,y+3);g.lineTo(a,y+11);g.moveTo(b,y+3);g.lineTo(b,y+11);g.stroke();g.fillStyle="#354252";g.textAlign=v<0?"right":"left";g.fillText(f(v,key==="R2"?3:2),X(v)+(v<0?-4:4),y-7)});
+}
+function scatter(){let {g,w,h}=ctxFor(document.getElementById("scatter"));let i=Number(select.value),name=D.holdout[i].model;
+const pred=D.predictions.map(p=>p[name]),actual=D.predictions.map(p=>p.actual_G3);
+let min=Math.min(0,...pred)-.6,max=Math.max(20,...pred)+.6, L=43,R=w-12,T=12,B=h-39;
+const X=v=>L+(v-min)/(max-min)*(R-L),Y=v=>B-(v-min)/(max-min)*(B-T);
+g.font="11px system-ui";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#666d78";g.strokeStyle="#e5ded8";
+[0,5,10,15,20].forEach(t=>{let x=X(t),y=Y(t);g.beginPath();g.moveTo(x,T);g.lineTo(x,B);g.moveTo(L,y);g.lineTo(R,y);g.stroke();g.fillText(t,x,B+13);g.textAlign="right";g.fillText(t,L-7,y);g.textAlign="center"});
+g.strokeStyle="#8e929a";g.setLineDash([5,4]);g.beginPath();g.moveTo(X(min),Y(min));g.lineTo(X(max),Y(max));g.stroke();g.setLineDash([]);
+actual.forEach((a,j)=>{g.beginPath();g.arc(X(a),Y(pred[j]),3.9,0,Math.PI*2);g.globalAlpha=.68;g.fillStyle=palette[i];g.fill();g.globalAlpha=1;g.strokeStyle="#ffffff";g.lineWidth=.5;g.stroke()});
+g.fillStyle="#666d78";g.font="11px system-ui";g.textAlign="center";g.fillText("Observed G3",L+(R-L)/2,h-9);
+g.save();g.translate(11,T+(B-T)/2);g.rotate(-Math.PI/2);g.fillText("Predicted G3",0,0);g.restore();
+const flags=D.flags[i],test=D.holdout[i];document.getElementById("flagged").textContent=flags.flagged_below_10;document.getElementById("recall").textContent=percent(flags.recall);document.getElementById("precision").textContent=percent(flags.precision);
+document.getElementById("scatter-caption").textContent="Test RMSE "+f(test.RMSE,2)+" · R² "+f(test.R2)+" · dashed diagonal = perfect prediction.";
+}
+metric.addEventListener("change",bar);select.addEventListener("change",scatter);window.addEventListener("resize",()=>{bar();scatter()});bar();scatter();
+</script>
+</body></html>
