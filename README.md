@@ -68,6 +68,10 @@ The portable script exports a fresh workbook in `results/generated/`; the submit
 <!-- research-extension:start -->
 ## Independent portfolio extension · Out-of-sample validation
 
+<!-- yenii-live-dashboard -->
+**[Open the live interactive research dashboard](https://yennhi282.github.io/EARLY-PREDICTION-OF-STUDENTS-FINAL-ACADEMIC-PERFORMANCE-THE-IMPACT-OF-STUDY-HABITS-ABSENCES-AND-/)**
+
+
 Yenii's original team contribution focused on **Task 3 — Inferential Statistics / OLS regression**. This independently documented follow-up, built with AI-assisted coding, preserves the collaborative submission while adding a reproducible predictive-evaluation layer.
 
 Four fixed models are evaluated with repeated 5-fold cross-validation on 316 training observations and a separate 79-observation held-out test set. All 395 records, including zero final grades, are retained.
