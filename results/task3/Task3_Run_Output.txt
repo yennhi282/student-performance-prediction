@@ -1,0 +1,18 @@
+
+Model A (N=395, R²=0.828711, adjusted R²=0.826509)
+ Variable  Coefficient      p-value  CI lower  CI upper
+Intercept    -1.442756 9.314508e-04 -2.293030 -0.592483
+studytime    -0.178167 1.291770e-01 -0.408534  0.052199
+ absences     0.036638 2.529705e-03  0.012939  0.060337
+       G1     0.149964 7.510321e-03  0.040251  0.259677
+       G2     0.977264 3.151130e-61  0.880653  1.073875
+ failures    -0.283773 4.396821e-02 -0.559839 -0.007706
+
+Model B (N=395, R²=0.134697, adjusted R²=0.128058)
+ Variable  Coefficient      p-value  CI lower  CI upper
+Intercept    10.517222 1.650761e-48  9.293931 11.740514
+studytime     0.215786 4.091042e-01 -0.297605  0.729177
+ absences     0.034060 2.082625e-01 -0.019067  0.087187
+ failures    -2.201516 5.285040e-13 -2.780936 -1.622096
+
+Saved: /mnt/data/Task3_Model_A_B_Results.xlsx
